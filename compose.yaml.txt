@@ -1,0 +1,13 @@
+services:
+  cafeteria-web:
+    build: .
+    container_name: cafeteria-preorder-web
+    ports:
+      - "8080:80"
+    volumes:
+      - ./index.html:/usr/share/nginx/html/index.html
+      - cafeteria_data:/var/lib/nginx
+    restart: unless-stopped
+
+volumes:
+  cafeteria_data:
