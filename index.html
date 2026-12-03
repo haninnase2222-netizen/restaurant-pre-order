@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>طلب مسبق من الكافتيريا</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F7F3;--surface:#FFF;--ink:#14231F;--muted:#55645F;--line:#DCE2DC;--brand:#0F4C45;--brand-ink:#FFF;--accent:#F2B93B;--accent-ink:#14231F;--soft:#E3EFEA;--ok:#1E7A4F;--okbg:#DDF1E5;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1A17;--surface:#16262A;--ink:#EAF1EE;--muted:#9DB0AA;--line:#27403A;--brand:#7FD1BE;--brand-ink:#0E1A17;--soft:#1B332E;--ok:#7FD1A0;--okbg:#18362A}}
+:root[data-theme="dark"]{--bg:#0E1A17;--surface:#16262A;--ink:#EAF1EE;--muted:#9DB0AA;--line:#27403A;--brand:#7FD1BE;--brand-ink:#0E1A17;--soft:#1B332E;--ok:#7FD1A0;--okbg:#18362A}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.7 Cairo,system-ui,sans-serif}
+h1,h2,h3{margin:0;line-height:1.35;font-weight:800}
+.wrap{max-width:1040px;margin:0 auto;padding:0 18px}
+header{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:env(safe-area-inset-top,0px);z-index:5}
+header .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-block:10px}
+header h1{font-size:20px;color:var(--brand);margin-inline-end:auto}
+.tabs{display:flex;gap:6px;background:var(--soft);padding:4px;border-radius:999px}
+.tabs button{border:0;background:none;color:var(--ink);font:600 15px Cairo,sans-serif;padding:6px 18px;border-radius:999px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--brand);color:var(--brand-ink)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+main{padding:24px 0 56px}
+.grid{display:grid;grid-template-columns:1.5fr 1fr;gap:22px;align-items:start}
+@media (max-width:800px){.grid{grid-template-columns:1fr}}
+h2{font-size:24px;margin-bottom:2px}
+.sub{color:var(--muted);margin:0 0 16px}
+.story{display:inline-block;background:var(--soft);color:var(--brand);font-weight:600;font-size:13px;padding:0 12px;border-radius:99px;margin-bottom:6px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.chips button{border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:4px 16px;border-radius:99px;font:500 14px Cairo,sans-serif;cursor:pointer}
+.chips button[aria-pressed="true"]{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+.menu{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.item{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.item .em{font-size:34px;line-height:1.3}
+.item b{font-weight:600}
+.price{color:var(--muted)}
+.btn{border:0;border-radius:10px;padding:7px 14px;font:600 15px Cairo,sans-serif;cursor:pointer;background:var(--brand);color:var(--brand-ink)}
+.btn.alt{background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{background:none;border:1px solid var(--line);color:var(--ink)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:18px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);font-size:18px;line-height:1;cursor:pointer}
+.total{border-top:1px dashed var(--line);margin-top:8px;padding-top:8px;font-weight:600}
+input[type=text]{width:100%;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;margin:6px 0 12px}
+.empty{color:var(--muted);margin:6px 0}
+.order{border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px;background:var(--bg)}
+.order.ready{border-color:var(--ok);background:var(--okbg)}
+.order h3{font-size:17px}
+.bars{display:flex;gap:4px;margin:8px 0 4px}
+.bars span{flex:1;height:6px;border-radius:9px;background:var(--line)}
+.bars span.on{background:var(--brand)}
+.state{font-weight:600}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media (max-width:800px){.cols{grid-template-columns:1fr}}
+.col h3{font-size:18px;margin-bottom:8px;display:flex;justify-content:space-between;align-items:center}
+.col h3 span{background:var(--soft);color:var(--brand);border-radius:99px;padding:0 12px;font-size:15px}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:8px 18px}
+.stat b{font-size:26px;font-weight:800;display:block;line-height:1.3}
+.small{font-size:14px;color:var(--muted)}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--brand);color:var(--brand-ink);padding:12px 22px;border-radius:14px;font-weight:600;box-shadow:0 8px 28px rgba(0,0,0,.25);max-width:92vw;z-index:20}
+.toast[hidden]{display:none}
+.stories ol{margin:8px 0 0;padding-inline-start:22px}
+.stories li{margin-bottom:6px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>🍽️ طلب مسبق من الكافتيريا</h1>
+  <div class="tabs" role="tablist">
+    <button role="tab" id="t-student" aria-selected="true">الطالب</button>
+    <button role="tab" id="t-staff" aria-selected="false">الموظف</button>
+  </div>
+</div></header>
+
+<main><div class="wrap">
+
+<section id="v-student">
+  <div class="grid">
+    <div>
+      <span class="story">قصة المستخدم 1</span>
+      <h2>القائمة</h2>
+      <p class="sub">اختر طعامك وأرسل الطلب، والدفع يكون عند الاستلام.</p>
+      <div class="chips" id="chips"></div>
+      <div class="menu" id="menu"></div>
+    </div>
+    <div>
+      <div class="panel">
+        <h2>طلبك</h2>
+        <div id="cart"></div>
+        <label for="nm" class="small">اسمك</label>
+        <input type="text" id="nm" placeholder="مثلاً: سارة" maxlength="30" autocomplete="off">
+        <button class="btn alt" id="place" style="width:100%">إرسال الطلب المسبق</button>
+        <p class="small" style="margin:8px 0 0">الدفع عند الاستلام من الكاونتر.</p>
+      </div>
+      <div class="panel">
+        <span class="story">قصة المستخدم 3</span>
+        <h2>طلباتي</h2>
+        <div id="mine"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="v-staff" hidden>
+  <span class="story">قصة المستخدم 2</span>
+  <h2>طابور الطلبات</h2>
+  <p class="sub">الطلبات الجديدة بتوصل هون أول ما يرسلها الطلاب. حرّك كل طلب لحد ما يتم استلامه.</p>
+  <div class="stats" id="stats"></div>
+  <div class="cols" id="cols"></div>
+</section>
+
+<section class="panel stories" style="margin-top:28px">
+  <h2>قصص المستخدم المغطاة</h2>
+  <ol>
+    <li>بصفتي طالباً، أريد تصفح قائمة الطعام الرقمية وإرسال طلب مسبق، حتى لا أنتظر في طابور طويل.</li>
+    <li>بصفتي موظف كافتيريا، أريد رؤية الطلبات الواردة في طابور وتحديث حالتها، حتى أحضّر الطعام بالترتيب.</li>
+    <li>بصفتي طالباً، أريد وصول إشعار عندما يصبح طلبي جاهزاً، حتى أذهب للكاونتر في الوقت المناسب فقط.</li>
+  </ol>
+  <p class="small" style="margin:12px 0 0">للتجربة: افتح الصفحة في تبويبين بالمتصفح، واحد للطالب وواحد للموظف، وراح يوصل الإشعار مباشرة.</p>
+  <button class="btn ghost" id="reset" style="margin-top:12px">مسح بيانات التجربة</button>
+</section>
+
+</div></main>
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+<script>
+/* الأسعار بالليرة السورية الجديدة (بعد حذف صفرين). عدّلها هون متل ما بدك. */
+var CUR=" ل.س";
+var MENU=[
+{id:1,n:"ساندويش شاورما دجاج",c:"وجبات",p:250,e:"🌯"},{id:2,n:"برغر لحم",c:"وجبات",p:400,e:"🍔"},
+{id:3,n:"قطعة بيتزا",c:"وجبات",p:200,e:"🍕"},{id:4,n:"ساندويش فلافل",c:"وجبات",p:120,e:"🥙"},
+{id:5,n:"بطاطا مقلية",c:"جانبية",p:100,e:"🍟"},{id:6,n:"سلطة خضراء",c:"جانبية",p:120,e:"🥗"},
+{id:7,n:"عصير برتقال",c:"مشروبات",p:150,e:"🍊"},{id:8,n:"قهوة",c:"مشروبات",p:100,e:"☕"},
+{id:9,n:"مي",c:"مشروبات",p:40,e:"💧"},{id:10,n:"كيك شوكولا",c:"حلويات",p:150,e:"🍰"}];
+var CATS=["الكل","وجبات","جانبية","مشروبات","حلويات"];
+var LABEL={new:"تم استلام الطلب",preparing:"قيد التحضير",ready:"جاهز للاستلام",done:"تم الاستلام"};
+var STEP={new:0,preparing:1,ready:2,done:3};
+
+var mem={};
+function load(k,d){try{var v=localStorage.getItem(k);if(v)return JSON.parse(v)}catch(e){}return k in mem?mem[k]:d}
+function save(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function $(id){return document.getElementById(id)}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function money(n){return n.toLocaleString("en-US")+CUR}
+function lines(o,sep){return o.items.map(function(i){return i.q+" × "+esc(i.n)}).join(sep)}
+
+var orders=load("po_orders",[]),mine=load("po_mine",[]),cart={},cat="الكل",prev=null,toastT;
+
+/* ---------- الطالب: القائمة والسلة ---------- */
+function renderChips(){
+  $("chips").innerHTML=CATS.map(function(c){return '<button aria-pressed="'+(c===cat)+'" data-c="'+c+'">'+c+'</button>'}).join("");
+}
+function renderMenu(){
+  $("menu").innerHTML=MENU.filter(function(m){return cat==="الكل"||m.c===cat}).map(function(m){
+    return '<div class="item"><span class="em" aria-hidden="true">'+m.e+'</span><b>'+m.n+'</b><span class="price">'+money(m.p)+'</span><button class="btn" data-add="'+m.id+'">أضف للطلب</button></div>';
+  }).join("");
+}
+function renderCart(){
+  var ids=Object.keys(cart),total=0;
+  if(!ids.length){$("cart").innerHTML='<p class="empty">طلبك فاضي. أضف شي من القائمة.</p>';$("place").disabled=true;return}
+  $("place").disabled=false;
+  $("cart").innerHTML=ids.map(function(id){
+    var m=MENU.filter(function(x){return x.id==id})[0],q=cart[id];total+=m.p*q;
+    return '<div class="row"><span>'+m.n+'</span><span class="qty"><button data-dec="'+id+'" aria-label="إنقاص '+m.n+'">−</button>'+q+'<button data-add="'+id+'" aria-label="زيادة '+m.n+'">+</button></span></div>';
+  }).join("")+'<div class="row total"><span>المجموع</span><span>'+money(total)+'</span></div>';
+}
+function placeOrder(){
+  var items=[],total=0;
+  Object.keys(cart).forEach(function(id){var m=MENU.filter(function(x){return x.id==id})[0];items.push({n:m.n,q:cart[id],p:m.p});total+=m.p*cart[id]});
+  if(!items.length)return;
+  orders=load("po_orders",[]);
+  var nid=orders.reduce(function(a,o){return Math.max(a,o.id)},100)+1;
+  orders.push({id:nid,name:$("nm").value.trim()||"طالب",items:items,total:total,status:"new",t:Date.now()});
+  mine=load("po_mine",[]);mine.push(nid);
+  save("po_orders",orders);save("po_mine",mine);
+  cart={};renderCart();refresh();
+  toast("تم إرسال الطلب رقم "+nid+". رح نخبرك أول ما يجهز.");
+}
+
+/* ---------- الطالب: طلباتي + إشعار الجاهزية ---------- */
+function renderMine(){
+  var my=orders.filter(function(o){return mine.indexOf(o.id)>-1&&o.status!=="done"}).reverse();
+  var snap={};
+  orders.forEach(function(o){snap[o.id]=o.status});
+  if(prev){orders.forEach(function(o){
+    if(mine.indexOf(o.id)>-1&&o.status==="ready"&&prev[o.id]&&prev[o.id]!=="ready"){
+      toast("طلبك رقم "+o.id+" صار جاهز! تعال استلمه من الكاونتر.");
+      document.title="✅ طلبك رقم "+o.id+" جاهز";
+    }});}
+  prev=snap;
+  if(!my.length){$("mine").innerHTML='<p class="empty">ما في طلبات حالياً.</p>';return}
+  $("mine").innerHTML=my.map(function(o){
+    var s=STEP[o.status];
+    return '<div class="order'+(o.status==="ready"?" ready":"")+'"><h3>طلب رقم '+o.id+'</h3><div class="small">'+lines(o,"، ")+'</div>'
+      +'<div class="bars">'+[0,1,2].map(function(k){return '<span class="'+(k<=s?"on":"")+'"></span>'}).join("")+'</div>'
+      +'<div class="state">'+(o.status==="ready"?"✅ ":"")+LABEL[o.status]+'</div>'
+      +(o.status==="ready"?'<div class="small">اذكر رقم الطلب '+o.id+' وادفع عند الكاونتر.</div>':"")+'</div>';
+  }).join("");
+}
+
+/* ---------- الموظف: طابور الطلبات ---------- */
+var NEXT={new:["preparing","ابدأ التحضير"],preparing:["ready","الطلب جاهز"],ready:["done","تم الاستلام والدفع"]};
+function renderStaff(){
+  var waiting=orders.filter(function(o){return o.status==="new"||o.status==="preparing"}).length;
+  var rdy=orders.filter(function(o){return o.status==="ready"}).length;
+  var done=orders.filter(function(o){return o.status==="done"}).length;
+  $("stats").innerHTML='<div class="stat"><b>'+waiting+'</b>طلبات للتحضير</div><div class="stat"><b>'+rdy+'</b>بانتظار الاستلام</div><div class="stat"><b>'+done+'</b>مكتملة</div>';
+  $("cols").innerHTML=["new","preparing","ready"].map(function(st){
+    var list=orders.filter(function(o){return o.status===st});
+    return '<div class="col"><h3>'+LABEL[st]+'<span>'+list.length+'</span></h3>'+(list.length?list.map(function(o){
+      return '<div class="order"><h3>#'+o.id+' · '+esc(o.name)+'</h3><div class="small">'+lines(o,"<br>")+'</div><div class="row"><span class="small">المجموع '+money(o.total)+'</span>'
+        +'<button class="btn'+(st==="ready"?" alt":"")+'" data-set="'+o.id+'" data-to="'+NEXT[st][0]+'">'+NEXT[st][1]+'</button></div></div>';
+    }).join(""):'<p class="empty">ما في شي هون.</p>')+'</div>';
+  }).join("");
+}
+
+/* ---------- مشترك ---------- */
+function refresh(){orders=load("po_orders",[]);mine=load("po_mine",[]);renderMine();renderStaff()}
+function toast(msg){var t=$("toast");t.textContent=msg;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(function(){t.hidden=true},5000)}
+function show(v){
+  ["student","staff"].forEach(function(k){$("v-"+k).hidden=k!==v;$("t-"+k).setAttribute("aria-selected",k===v)});
+  if(v==="student")document.title="طلب مسبق من الكافتيريا";
+}
+
+document.addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;
+  if(b.dataset.c){cat=b.dataset.c;renderChips();renderMenu()}
+  else if(b.dataset.add){cart[b.dataset.add]=(cart[b.dataset.add]||0)+1;renderCart()}
+  else if(b.dataset.dec){if(--cart[b.dataset.dec]<=0)delete cart[b.dataset.dec];renderCart()}
+  else if(b.dataset.set){
+    orders=load("po_orders",[]);
+    orders.forEach(function(o){if(o.id==b.dataset.set)o.status=b.dataset.to});
+    save("po_orders",orders);refresh();
+  }
+});
+$("place").addEventListener("click",placeOrder);
+$("t-student").addEventListener("click",function(){show("student")});
+$("t-staff").addEventListener("click",function(){show("staff")});
+$("reset").addEventListener("click",function(){
+  if(!confirm("بدك تمسح كل طلبات التجربة؟"))return;
+  save("po_orders",[]);save("po_mine",[]);cart={};prev=null;renderCart();refresh();
+});
+window.addEventListener("storage",function(e){if(e.key==="po_orders"||e.key==="po_mine")refresh()});
+
+renderChips();renderMenu();renderCart();refresh();
+</script>
+</body>
+</html>
